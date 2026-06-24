@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}My Saved Jobs - JobDash{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h3><i class="fas fa-bookmark text-primary"></i> My Saved Jobs</h3>
+        <p class="text-muted">Track your applications and progress here.</p>
+    </div>
+</div>
+
+{% if not saved_jobs %}
+<div class="card p-5 text-center">
+    <h3>No saved jobs yet.</h3>
+    <p>Go to the browse page to find some opportunities!</p>
+    <a href="{{ url_for('jobs.index') }}" class="btn btn-primary mt-3">Find Jobs</a>
+</div>
+{% else %}
+<div class="row">
+    {% for item in saved_jobs %}
+    <div class="col-12 mb-3">
+        <div class="card shadow-sm border-0 border-start border-4
+            {% if item.status == 'offer' %}border-success
+            {% elif item.status == 'interview' %}border-warning
+            {% elif item.status == 'applied' %}border-info
+            {% elif item.status == 'rejected' %}border-danger
+            {% else %}border-secondary{% endif %}">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-5">
+                        <h5 class="mb-1">{{ item.title }}</h5>
+                        <p class="text-muted mb-0">{{ item.company }} | {{ item.location }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <form action="{{ url_for('saved.update_status', job_id=item.job_id) }}" method="POST">
+                            <select name="status" onchange="this.form.submit()"
+                                class="form-select form-select-sm
+                                {% if item.status == 'saved' %}select-secondary
+                                {% elif item.status == 'applied' %}select-info
+                                {% elif item.status == 'interview' %}select-warning
+                                {% elif item.status == 'offer' %}select-success
+                                {% elif item.status == 'rejected' %}select-danger
+                                {% endif %}">
+                                <option value="saved" {% if item.status == 'saved' %}selected{% endif %}>📌 Saved</option>
+                                <option value="applied" {% if item.status == 'applied' %}selected{% endif %}>📨 Applied</option>
+                                <option value="interview" {% if item.status == 'interview' %}selected{% endif %}>🗓️ Interview</option>
+                                <option value="offer" {% if item.status == 'offer' %}selected{% endif %}>🎉 Offer</option>
+                                <option value="rejected" {% if item.status == 'rejected' %}selected{% endif %}>❌ Rejected</option>
+                            </select>
+                        </form>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <span class="badge me-2
+                            {% if item.status == 'saved' %}bg-secondary
+                            {% elif item.status == 'applied' %}bg-info
+                            {% elif item.status == 'interview' %}bg-warning text-dark
+                            {% elif item.status == 'offer' %}bg-success
+                            {% elif item.status == 'rejected' %}bg-danger
+                            {% endif %}">
+                            {% if item.status == 'saved' %}📌 Saved
+                            {% elif item.status == 'applied' %}📨 Applied
+                            {% elif item.status == 'interview' %}🗓️ Interview
+                            {% elif item.status == 'offer' %}🎉 Offer
+                            {% elif item.status == 'rejected' %}❌ Rejected
+                            {% endif %}
+                        </span>
+                        <a href="{{ item.url }}" target="_blank" class="btn btn-sm btn-outline-secondary">Link</a>
+                        <form action="{{ url_for('saved.remove', job_id=item.job_id) }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<style>
+    .select-secondary { background-color: #6c757d; color: white; border-color: #6c757d; }
+    .select-info { background-color: #0dcaf0; color: white; border-color: #0dcaf0; }
+    .select-warning { background-color: #ffc107; color: #333; border-color: #ffc107; }
+    .select-success { background-color: #198754; color: white; border-color: #198754; }
+    .select-danger { background-color: #dc3545; color: white; border-color: #dc3545; }
+</style>
+{% endblock %}

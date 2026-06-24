@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}About - JobDash{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card p-5 shadow-sm border-0">
+            <h1 class="text-primary mb-4"><i class="fas fa-info-circle"></i> About JobDash</h1>
+            <p class="lead">JobDash is an intelligent job market aggregator and application tracker built with Python and Flask.</p>
+            
+            <hr class="my-4">
+            
+            <h5>🎯 Project Purpose</h5>
+            <p>This project was developed to provide job seekers with a centralized dashboard to browse remote Python opportunities, analyze market trends via data visualization, and manage their application pipeline.</p>
+            
+            <h5 class="mt-4">🛠️ Technologies Used</h5>
+            <div class="row text-center mt-3">
+                <div class="col-3"><i class="fab fa-python fa-2x text-primary"></i><p>Python</p></div>
+                <div class="col-3"><i class="fas fa-database fa-2x text-secondary"></i><p>SQLite</p></div>
+                <div class="col-3"><i class="fas fa-chart-line fa-2x text-success"></i><p>Pandas</p></div>
+                <div class="col-3"><i class="fab fa-bootstrap fa-2x text-purple"></i><p>Bootstrap</p></div>
+            </div>
+            
+            <div class="alert alert-info mt-4">
+                <strong>Requirement Check:</strong> This application utilizes Web Scraping, RESTful APIs, OOP Models, and Matplotlib visualizations.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

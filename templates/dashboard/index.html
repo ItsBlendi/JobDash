@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - JobDash{% endblock %}
+
+{% block content %}
+<!-- Loading Overlay Spinner -->
+<div id="loading-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; flex-direction:column; align-items:center; justify-content:center;">
+    <div class="spinner-border text-danger" style="width:4rem; height:4rem;"></div>
+    <p class="text-white mt-3 fs-5 fw-bold">Scraping jobs, please wait...</p>
+    <p class="text-white-50 small">This may take 10-20 seconds. Do not close the page.</p>
+</div>
+
+<div class="row animate-fade-in delay-1">
+    <div class="col-12 mb-4">
+        <h3>Welcome back, {{ current_user.username }}!</h3>
+        <p class="text-muted">Here is what is happening in the job market today.</p>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 animate-fade-in delay-1">
+        <div class="card text-center p-3 border-0 shadow-sm hover-lift" style="border-bottom: 4px solid #e94560 !important;">
+            <h6 class="text-muted text-uppercase small">Total Jobs</h6>
+            <h2 class="fw-bold">{{ stats.total_jobs }}</h2>
+            <i class="fas fa-briefcase text-muted opacity-25" style="position: absolute; right: 15px; bottom: 15px; font-size: 2rem;"></i>
+        </div>
+    </div>
+    <div class="col-md-3 animate-fade-in delay-2">
+        <div class="card text-center p-3 border-0 shadow-sm hover-lift" style="border-bottom: 4px solid #1a1a2e !important;">
+            <h6 class="text-muted text-uppercase small">Companies</h6>
+            <h2 class="fw-bold">{{ stats.total_companies }}</h2>
+            <i class="fas fa-building text-muted opacity-25" style="position: absolute; right: 15px; bottom: 15px; font-size: 2rem;"></i>
+        </div>
+    </div>
+    <div class="col-md-3 animate-fade-in delay-3">
+        <div class="card text-center p-3 border-0 shadow-sm hover-lift" style="border-bottom: 4px solid #16213e !important;">
+            <h6 class="text-muted text-uppercase small">Categories</h6>
+            <h2 class="fw-bold">{{ stats.total_categories }}</h2>
+            <i class="fas fa-tags text-muted opacity-25" style="position: absolute; right: 15px; bottom: 15px; font-size: 2rem;"></i>
+        </div>
+    </div>
+    <div class="col-md-3 animate-fade-in delay-4">
+        <div class="card text-center p-3 border-0 shadow-sm hover-lift" style="border-bottom: 4px solid #0f3460 !important;">
+            <h6 class="text-muted text-uppercase small">My Saved</h6>
+            <h2 class="fw-bold text-danger">{{ stats.user_saved }}</h2>
+            <i class="fas fa-heart text-muted opacity-25" style="position: absolute; right: 15px; bottom: 15px; font-size: 2rem;"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Scraper Button Row -->
+<div class="row mb-4 animate-fade-in delay-3">
+    <div class="col-12">
+        <div class="card p-4 border-0 shadow-sm hover-lift">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h5 class="mb-1"><i class="fas fa-robot text-danger me-2"></i> Live Data Feed</h5>
+                    <p class="text-muted mb-0 small">Refresh the database with the latest job listings from the web.</p>
+                </div>
+                <form action="{{ url_for('dashboard.trigger_scrape') }}" method="POST" id="scrape-form">
+                    <button id="scrape-btn" type="submit" class="btn btn-danger px-4 py-2">
+                        <i class="fas fa-sync-alt"></i> Scrape New Jobs
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Chart 1 -->
+    <div class="col-md-8 mb-4 animate-fade-in delay-3">
+        <div class="card p-4 h-100 border-0 shadow-sm hover-lift">
+            <h5><i class="fas fa-chart-bar text-primary me-2"></i> Job Market by Category</h5>
+            <img src="{{ url_for('static', filename='charts/category_chart.png') }}?v={{ range(1, 9999) | random }}" class="img-fluid rounded mt-3" alt="Category Chart">
+        </div>
+    </div>
+    <!-- Chart 2 -->
+    <div class="col-md-4 mb-4 animate-fade-in delay-4">
+        <div class="card p-4 h-100 border-0 shadow-sm hover-lift">
+            <h5><i class="fas fa-chart-pie text-danger me-2"></i> Job Types</h5>
+            <img src="{{ url_for('static', filename='charts/job_type_chart.png') }}?v={{ range(1, 9999) | random }}" class="img-fluid rounded mt-3" alt="Job Type Chart">
+        </div>
+    </div>
+    <!-- Chart 3 -->
+    <div class="col-12 mb-4 animate-fade-in delay-5">
+        <div class="card p-4 border-0 shadow-sm hover-lift">
+            <h5><i class="fas fa-chart-line text-success me-2"></i> Scraping Activity Over Time</h5>
+            <img src="{{ url_for('static', filename='charts/timeline_chart.png') }}?v={{ range(1, 9999) | random }}" class="img-fluid rounded mt-3" alt="Timeline Chart" style="max-height: 400px; object-fit: contain;">
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('scrape-form').addEventListener('submit', function() {
+        const overlay = document.getElementById('loading-overlay');
+        overlay.style.display = 'flex';
+        document.getElementById('scrape-btn').disabled = true;
+        document.getElementById('scrape-btn').innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Scraping...';
+    });
+</script>
+{% endblock %}
